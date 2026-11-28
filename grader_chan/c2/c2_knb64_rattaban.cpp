@@ -5,6 +5,10 @@ using namespace std;
 int compo;
 int mn_price = 0;
 int mn_price2 = 1e15;
+map<Edge,int> mp;
+int head[10005];
+int sz[10005];
+
 struct Edge{
     int price,u,v;
     bool operator<(const Edge &o) const {
@@ -13,9 +17,6 @@ struct Edge{
         return v < o.v;
     }
 };
-map<Edge,int> mp;
-int head[10005];
-int sz[10005];
 
 int findhead(int i) {
     if (head[i] == i) {
@@ -64,8 +65,6 @@ signed main () {
         unionhead(x.u,x.v,x,1);
     }
     
-    
-    
     for (int j = 0;j < vec.size();j++) {
         if (!mp[vec[j]]) continue;
         int hold = 0;
@@ -81,8 +80,6 @@ signed main () {
             if (findhead(x.u) != findhead(x.v)) hold += x.price;
             unionhead(x.u,x.v,vec[i],2);
         }
-        //if (hold == 0) continue;
-        //if (hold == mn_price) continue;
         if (compo > 1) continue;
         mn_price2 = min(mn_price2,hold);
     }
